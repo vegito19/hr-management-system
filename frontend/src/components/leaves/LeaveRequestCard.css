@@ -1,0 +1,250 @@
+/* Leave Request Card */
+
+.leave-request-card {
+    background: var(--background-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.leave-request-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gray-300);
+}
+
+.leave-request-card.status-pending::before {
+    background: var(--warning-500);
+}
+
+.leave-request-card.status-approved::before {
+    background: var(--success-500);
+}
+
+.leave-request-card.status-rejected::before {
+    background: var(--error-500);
+}
+
+.leave-request-card.status-cancelled::before {
+    background: var(--gray-400);
+}
+
+.leave-request-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* Card Header */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.leave-type-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--primary-50);
+    border-radius: var(--radius-lg);
+}
+
+.type-icon {
+    font-size: var(--text-lg);
+}
+
+.type-label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--primary-700);
+}
+
+
+/* Employee Info */
+
+.employee-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+}
+
+.employee-name {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.employee-department {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+
+/* Date Range */
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+}
+
+.date-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1;
+}
+
+.date-label {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: var(--weight-medium);
+}
+
+.date-value {
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    font-weight: var(--weight-semibold);
+}
+
+.date-divider {
+    font-size: var(--text-lg);
+    color: var(--text-tertiary);
+}
+
+
+/* Duration Info */
+
+.duration-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.duration-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+}
+
+.duration-value {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: var(--weight-semibold);
+}
+
+
+/* Reason Section */
+
+.reason-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.reason-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+}
+
+.reason-text {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Comments Section */
+
+.comments-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--warning-50);
+    border: 1px solid var(--warning-200);
+    border-radius: var(--radius-lg);
+}
+
+.comments-label {
+    font-size: var(--text-sm);
+    color: var(--warning-700);
+    font-weight: var(--weight-semibold);
+}
+
+.comments-text {
+    font-size: var(--text-sm);
+    color: var(--warning-800);
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Timestamps */
+
+.timestamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-light);
+}
+
+.timestamp-text {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+
+/* Card Actions */
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: var(--space-2);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 640px) {
+    .leave-request-card {
+        padding: var(--space-4);
+    }
+    .date-range {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .date-divider {
+        transform: rotate(90deg);
+        align-self: center;
+    }
+    .timestamps {
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+}

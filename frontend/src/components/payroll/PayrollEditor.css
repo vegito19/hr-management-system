@@ -1,0 +1,244 @@
+/* Payroll Editor */
+
+.payroll-editor {
+    background: var(--background-primary);
+    border: 2px solid var(--primary-200);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+
+/* Editor Header */
+
+.editor-header {
+    background: linear-gradient(135deg, var(--primary-100) 0%, var(--primary-50) 100%);
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.editor-title {
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
+    color: var(--primary-700);
+    margin: 0;
+}
+
+.close-button {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--text-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close-button:hover {
+    background: var(--gray-100);
+    color: var(--text-primary);
+}
+
+.close-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Editor Form */
+
+.editor-form {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+
+/* Form Section */
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.section-title {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--border-light);
+}
+
+
+/* Form Grid */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--text-primary);
+}
+
+.required {
+    color: var(--error-600);
+}
+
+
+/* Form Select */
+
+.form-select {
+    padding: var(--space-3);
+    font-size: var(--text-base);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--background-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23667085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-3) center;
+    padding-right: var(--space-10);
+    cursor: pointer;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+.form-select:disabled {
+    background: var(--gray-50);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.form-select.error {
+    border-color: var(--error-500);
+}
+
+
+/* Field Error */
+
+.field-error {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--error-600);
+    margin-top: var(--space-1);
+    font-weight: var(--weight-medium);
+}
+
+
+/* Calculated Field */
+
+.form-group.calculated {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.calculated-value {
+    padding: var(--space-3);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--success-600);
+    background: var(--success-50);
+    border: 1px solid var(--success-200);
+    border-radius: var(--radius-lg);
+    text-align: right;
+}
+
+.calculated-value.deduction {
+    color: var(--error-600);
+    background: var(--error-50);
+    border-color: var(--error-200);
+}
+
+
+/* Net Salary Section */
+
+.net-salary-section {
+    padding: var(--space-5);
+    background: linear-gradient(135deg, var(--primary-50) 0%, var(--background-primary) 100%);
+    border: 2px solid var(--primary-200);
+    border-radius: var(--radius-xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.net-salary-label {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.net-salary-value {
+    font-size: var(--text-h2);
+    font-weight: var(--weight-bold);
+    color: var(--primary-600);
+}
+
+.net-salary-value.negative {
+    color: var(--error-600);
+}
+
+
+/* Editor Actions */
+
+.editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-light);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .editor-form {
+        padding: var(--space-4);
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .net-salary-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+    .net-salary-value {
+        font-size: var(--text-h3);
+    }
+    .editor-actions {
+        flex-direction: column-reverse;
+    }
+    .editor-actions button {
+        width: 100%;
+    }
+}

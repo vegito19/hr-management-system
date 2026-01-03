@@ -1,0 +1,135 @@
+/* Leave Balance Content */
+
+.leave-balance-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+
+/* Balance Summary */
+
+.leave-balance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+.balance-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.balance-item:hover {
+    transform: translateY(-2px);
+}
+
+.balance-item.primary {
+    background: var(--primary-50);
+    border-color: var(--primary-200);
+}
+
+.balance-item.used {
+    background: var(--warning-50);
+    border-color: var(--warning-200);
+}
+
+.balance-item.remaining {
+    background: var(--success-50);
+    border-color: var(--success-200);
+}
+
+.balance-value {
+    font-size: var(--text-h1);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+}
+
+.balance-label {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+
+/* Progress Bar */
+
+.leave-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--warning-400), var(--warning-600));
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+
+/* Leave Types */
+
+.leave-types {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.leave-type-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+}
+
+.leave-type-icon {
+    font-size: 1.5rem;
+}
+
+.leave-type-name {
+    flex: 1;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+}
+
+.leave-type-days {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: var(--weight-semibold);
+}
+
+
+/* Responsive */
+
+@media (max-width: 640px) {
+    .leave-balance-summary {
+        grid-template-columns: 1fr;
+    }
+}

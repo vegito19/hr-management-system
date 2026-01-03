@@ -1,0 +1,237 @@
+/* Payslip Card */
+
+.payslip-card {
+    background: var(--background-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.payslip-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.payslip-card.read-only {
+    border-left: 4px solid var(--info-500);
+}
+
+
+/* Card Header */
+
+.payslip-header {
+    background: linear-gradient(135deg, var(--primary-50) 0%, var(--background-primary) 100%);
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.payslip-period {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.period-text {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.status-badge {
+    display: inline-flex;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-badge.status-paid {
+    background: var(--success-100);
+    color: var(--success-700);
+    border: 1px solid var(--success-200);
+}
+
+.status-badge.status-approved {
+    background: var(--info-100);
+    color: var(--info-700);
+    border: 1px solid var(--info-200);
+}
+
+.status-badge.status-draft {
+    background: var(--warning-100);
+    color: var(--warning-700);
+    border: 1px solid var(--warning-200);
+}
+
+
+/* Employee Info */
+
+.employee-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.employee-name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.employee-id {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin: 0;
+}
+
+
+/* Salary Summary */
+
+.salary-summary {
+    padding: var(--space-5);
+    background: var(--background-secondary);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-item.total {
+    padding: var(--space-3);
+    background: var(--primary-50);
+    border-radius: var(--radius-lg);
+}
+
+.summary-label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+}
+
+.summary-value {
+    font-size: var(--text-h2);
+    font-weight: var(--weight-bold);
+    color: var(--primary-600);
+}
+
+
+/* Salary Breakdown */
+
+.salary-breakdown {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex: 1;
+}
+
+.breakdown-title {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--text-secondary);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.breakdown-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2) 0;
+}
+
+.breakdown-item.subtotal {
+    border-top: 1px solid var(--border-light);
+    padding-top: var(--space-3);
+    margin-top: var(--space-2);
+    font-weight: var(--weight-semibold);
+}
+
+.item-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+.item-value {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--text-primary);
+}
+
+.item-value.deduction {
+    color: var(--error-600);
+}
+
+
+/* Payment Info */
+
+.payment-info {
+    padding: var(--space-4) var(--space-5);
+    background: var(--gray-50);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.payment-label {
+    color: var(--text-secondary);
+}
+
+.payment-date {
+    color: var(--text-primary);
+    font-weight: var(--weight-medium);
+}
+
+
+/* Card Actions */
+
+.payslip-actions {
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    gap: var(--space-3);
+}
+
+.payslip-actions button {
+    flex: 1;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 480px) {
+    .payslip-header,
+    .salary-summary,
+    .salary-breakdown,
+    .payslip-actions {
+        padding: var(--space-4);
+    }
+    .summary-value {
+        font-size: var(--text-h3);
+    }
+    .payslip-actions {
+        flex-direction: column;
+    }
+    .payslip-actions button {
+        width: 100%;
+    }
+}

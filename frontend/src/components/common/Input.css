@@ -1,0 +1,61 @@
+/* Input Field Styles */
+
+.input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border: 2px solid var(--color-gray-300);
+    border-radius: var(--radius-lg);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.input:hover:not(:disabled) {
+    border-color: var(--color-gray-400);
+}
+
+.input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+
+/* Error State */
+
+.input-error {
+    border-color: var(--color-danger);
+}
+
+.input-error:focus {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+
+/* Success State */
+
+.input-success {
+    border-color: var(--color-success);
+}
+
+.input-success:focus {
+    border-color: var(--color-success);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+
+/* Disabled State */
+
+.input-disabled {
+    background: var(--gray-100);
+    border-color: var(--border-light);
+    color: var(--text-tertiary);
+    cursor: not-allowed;
+}

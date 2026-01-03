@@ -1,0 +1,210 @@
+/* Payroll Page Container */
+
+.payroll-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+
+/* Year Selector */
+
+.year-selector {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.year-selector label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+}
+
+.year-select {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-base);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--background-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.year-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+
+/* Payroll Notice */
+
+.payroll-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--info-50);
+    border: 1px solid var(--info-200);
+    border-left: 4px solid var(--info-500);
+    border-radius: var(--radius-lg);
+}
+
+.notice-icon {
+    font-size: var(--text-h2);
+    flex-shrink: 0;
+}
+
+.notice-content {
+    flex: 1;
+}
+
+.notice-title {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    color: var(--info-700);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.notice-text {
+    font-size: var(--text-sm);
+    color: var(--info-600);
+    margin: 0;
+    line-height: 1.6;
+}
+
+
+/* Editor Section */
+
+.editor-section {
+    margin-bottom: var(--space-4);
+}
+
+
+/* Payroll Filters */
+
+.payroll-filters {
+    background: var(--background-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.filter-group label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+}
+
+.filter-select {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-base);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--background-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23667085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-3) center;
+    padding-right: var(--space-8);
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+
+/* Payslips Section */
+
+.payslips-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+
+/* Payslips Grid */
+
+.payslips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: var(--space-5);
+}
+
+
+/* Inline Loading */
+
+.inline-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-8);
+}
+
+.inline-loading span {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1024px) {
+    .payroll-page {
+        padding: var(--space-4);
+        gap: var(--space-4);
+    }
+    .payslips-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .payroll-page {
+        padding: var(--space-3);
+    }
+    .payroll-notice {
+        flex-direction: column;
+        text-align: center;
+    }
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+    .payslips-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .year-selector {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+    .year-select {
+        width: 100%;
+    }
+}

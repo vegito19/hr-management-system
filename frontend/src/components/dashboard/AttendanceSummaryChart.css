@@ -1,0 +1,119 @@
+/* Attendance Summary Chart */
+
+.attendance-summary-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+
+/* Chart Bars */
+
+.chart-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    height: 200px;
+    padding: var(--space-4);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+}
+
+.chart-bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1;
+}
+
+.chart-bar {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    width: 100%;
+    max-width: 60px;
+    height: 100%;
+    background: var(--gray-300);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+}
+
+.bar-segment {
+    width: 100%;
+    transition: height 0.3s ease;
+    cursor: pointer;
+}
+
+.bar-segment.present {
+    background: linear-gradient(180deg, var(--success-400), var(--success-600));
+}
+
+.bar-segment.late {
+    background: linear-gradient(180deg, var(--warning-400), var(--warning-600));
+}
+
+.bar-segment.absent {
+    background: linear-gradient(180deg, var(--error-400), var(--error-600));
+}
+
+.chart-label {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+}
+
+
+/* Chart Legend */
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-light);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+}
+
+.legend-dot.present {
+    background: var(--success-500);
+}
+
+.legend-dot.late {
+    background: var(--warning-500);
+}
+
+.legend-dot.absent {
+    background: var(--error-500);
+}
+
+.legend-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .chart-bars {
+        height: 150px;
+    }
+    .chart-legend {
+        flex-wrap: wrap;
+        gap: var(--space-4);
+    }
+}

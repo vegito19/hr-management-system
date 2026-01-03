@@ -1,0 +1,90 @@
+/* Quick Action Card */
+
+.quick-action-card {
+    background: var(--background-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    transition: all 0.2s ease;
+}
+
+.quick-action-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--border-default);
+}
+
+
+/* Variant Styles */
+
+.quick-action-primary {
+    border-left: 4px solid var(--primary-500);
+}
+
+.quick-action-info {
+    border-left: 4px solid var(--info-500);
+}
+
+.quick-action-success {
+    border-left: 4px solid var(--success-500);
+}
+
+.quick-action-purple {
+    border-left: 4px solid var(--secondary-500);
+}
+
+
+/* Icon */
+
+.quick-action-icon {
+    font-size: 2rem;
+    opacity: 0.9;
+}
+
+
+/* Content */
+
+.quick-action-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.quick-action-title {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.quick-action-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+
+/* Button */
+
+.quick-action-button {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.quick-action-button button {
+    width: 100%;
+}
+
+
+/* Responsive */
+
+@media (max-width: 640px) {
+    .quick-action-card {
+        padding: var(--space-4);
+    }
+}

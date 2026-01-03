@@ -1,0 +1,169 @@
+/* Weekly Attendance Table Container */
+
+.weekly-attendance-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* Table Styles */
+
+.weekly-attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.weekly-attendance-table thead {
+    background: var(--gray-50);
+    border-bottom: 2px solid var(--border-default);
+}
+
+.weekly-attendance-table th {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+}
+
+.weekly-attendance-table tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: background-color 0.2s ease;
+}
+
+.weekly-attendance-table tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.weekly-attendance-table tbody tr.today-row {
+    background: var(--primary-50);
+    border-left: 3px solid var(--primary-500);
+}
+
+.weekly-attendance-table tbody tr.today-row:hover {
+    background: var(--primary-100);
+}
+
+.weekly-attendance-table td {
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-primary);
+}
+
+
+/* Cell Specific Styles */
+
+.day-cell {
+    font-weight: var(--weight-semibold);
+}
+
+.day-name {
+    display: inline-block;
+    margin-right: var(--space-2);
+}
+
+.today-badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    background: var(--primary-500);
+    color: white;
+    border-radius: var(--radius-md);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.date-cell {
+    color: var(--text-secondary);
+}
+
+.employee-cell .employee-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.employee-name {
+    font-weight: var(--weight-medium);
+    color: var(--text-primary);
+}
+
+.employee-dept {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+.time-cell .time-value {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.late-indicator {
+    font-size: var(--text-xs);
+}
+
+.hours-cell .hours-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.hours-value {
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.overtime-tag {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    background: var(--warning-100);
+    color: var(--warning-700);
+    border-radius: var(--radius-md);
+}
+
+.no-data {
+    color: var(--text-tertiary);
+}
+
+
+/* Empty Table */
+
+.empty-table {
+    padding: var(--space-8);
+    text-align: center;
+    color: var(--text-tertiary);
+    font-size: var(--text-sm);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1024px) {
+    .weekly-attendance-table {
+        font-size: var(--text-xs);
+    }
+    .weekly-attendance-table th,
+    .weekly-attendance-table td {
+        padding: var(--space-2) var(--space-3);
+    }
+}
+
+@media (max-width: 768px) {
+    .weekly-attendance-table-container {
+        overflow-x: scroll;
+    }
+    .weekly-attendance-table {
+        min-width: 700px;
+    }
+    .today-badge {
+        display: block;
+        margin-top: var(--space-1);
+        width: fit-content;
+    }
+}
